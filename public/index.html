@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Turnos</title>
+  <link rel="stylesheet" href="/bootstrap/bootstrap.min.css">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h2 class="mb-4 text-center">📅 Gestor de Turnos</h2>
+
+    <!-- Alerta de errores -->
+    <div id="alertaError" class="alert alert-danger d-none" role="alert"></div>
+    
+    <!-- Tarjetas de resumen (Métricas) -->
+    <div class="row text-center mb-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm border-primary">
+          <div class="card-body">
+            <h6 class="text-muted">Total Turnos</h6>
+            <h3 id="totalTurnos" class="text-primary mb-0">0</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm border-warning">
+          <div class="card-body">
+            <h6 class="text-muted">Pendientes</h6>
+            <h3 id="pendientesTurnos" class="text-warning mb-0">0</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm border-success">
+          <div class="card-body">
+            <h6 class="text-muted">Confirmados</h6>
+            <h3 id="confirmadosTurnos" class="text-success mb-0">0</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario de Alta / Edición -->
+    <div class="card p-4 mb-4 shadow-sm">
+      <form id="formTurno" class="row g-3">
+        <input type="hidden" id="turnoId">
+        <div class="col-md-3">
+          <input type="text" id="cliente" class="form-control" placeholder="Nombre del cliente" required>
+        </div>
+        <div class="col-md-3">
+          <input type="text" id="servicio" class="form-control" placeholder="Servicio (ej. Corte, Consulta)" required>
+        </div>
+        <div class="col-md-2">
+          <input type="date" id="fecha" class="form-control" required>
+        </div>
+        <div class="col-md-2">
+          <input type="time" id="hora" class="form-control" required>
+        </div>
+        <div class="col-md-2 d-flex gap-1">
+          <button type="submit" id="btnGuardar" class="btn btn-primary w-100">Agendar</button>
+          <button type="button" id="btnCancelarEdicion" class="btn btn-secondary d-none">X</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Barra de Buscador y Filtro por Estado -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-8">
+        <input type="text" id="buscadorCliente" class="form-control" placeholder="🔍 Buscar por nombre de cliente o servicio...">
+      </div>
+      <div class="col-md-4">
+        <select id="filtroEstado" class="form-select">
+          <option value="Todos">Todos los estados</option>
+          <option value="Pendiente">Pendientes</option>
+          <option value="Confirmado">Confirmados</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tabla de turnos -->
+    <table class="table table-bordered bg-white shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>Cliente</th>
+          <th>Servicio</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Estado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="listaTurnos"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
